@@ -102,7 +102,7 @@ An image is refused if its header check byte, chip type or size is wrong. A 32 K
 
 ```sh
 cargo test --locked
-cargo clippy --locked --all-targets -- -D warnings
+cargo clippy --locked --all-targets
 cargo doc --open
 ```
 

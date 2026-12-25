@@ -82,9 +82,9 @@ fn text(attributes: &Attributes, id: u16, width: usize) -> Option<String> {
             text.to_owned()
         }
         // UCS-2 has no surrogate pairs, so char::from_u32 rejects both halves.
-        0x80 if bytes.len() % 2 == 0 => bytes
-            .chunks_exact(2)
-            .map(|pair| u32::from(pair[0]) << 8 | u32::from(pair[1]))
+        0x80 if bytes.len() % 2 == 0 => (0..bytes.len())
+            .step_by(2)
+            .map(|at| u32::from(bytes[at]) << 8 | u32::from(bytes[at + 1]))
             .take_while(|&code| code != 0)
             .map(char::from_u32)
             .collect::<Option<String>>()?,
