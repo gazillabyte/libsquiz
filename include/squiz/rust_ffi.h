@@ -63,6 +63,36 @@ int32_t squiz_rust_create_report_v1(const uint8_t *input, size_t length,
                                     const squiz_rust_report_options_v1 *options, char **report,
                                     uint8_t *error, size_t error_capacity);
 
+/** The largest image that a supported chip can give. */
+#define SQUIZ_MAX_CM_SIZE 32736
+
+/**
+ * Read raw CM from the cartridge that is loaded in an open SCSI tape drive.
+ * Linux and Windows only. Only INQUIRY and READ BUFFER are sent, so the tape
+ * does not move and nothing is written. IBM ULT3580 drives are supported.
+ *
+ * drive is a file descriptor (/dev/nst0 or /dev/sg0), or on Windows a HANDLE
+ * with read and write access, cast to intptr_t. It stays open. Do not use the
+ * drive for anything else during the call.
+ *
+ * image must have room for SQUIZ_MAX_CM_SIZE bytes. *image_length is the size
+ * read, or 0 on failure. scanner receives the drive's vendor and product as
+ * NUL-terminated text, for squiz_rust_report_options_v1; pass NULL and 0 to
+ * omit it.
+ */
+int32_t squiz_rust_read_cm_v1(intptr_t drive, uint8_t *image, size_t image_capacity,
+                              size_t *image_length, char *scanner, size_t scanner_capacity,
+                              uint8_t *error, size_t error_capacity);
+
+/**
+ * As above, but open the drive by its UTF-8 path, such as /dev/sg0 or
+ * \\.\Tape0. Fails if another program has locked it, or if the device
+ * rewinds the tape when closed, such as /dev/st0.
+ */
+int32_t squiz_rust_read_cm_from_path_v1(const char *path, uint8_t *image, size_t image_capacity,
+                                        size_t *image_length, char *scanner, size_t scanner_capacity,
+                                        uint8_t *error, size_t error_capacity);
+
 /** Release text returned by this library. NULL is allowed. */
 void squiz_rust_free_string_v1(char *text);
 

@@ -1,7 +1,8 @@
 // Copyright (c) 2026 GazillaByte. SPDX-License-Identifier: MIT
 //! The C interface. `include/squiz/rust_ffi.h` documents each function.
 use crate::{
-    cm_to_json, create_report, parse_report, raw_image_size, Observation, ReadStatus, ReportMetadata, Transport,
+    cm_to_json, create_report, parse_report, raw_image_size, CmReading, Observation, ReadStatus, ReportMetadata,
+    ScsiError, Transport, MAX_CM_SIZE,
 };
 use std::ffi::{c_char, CStr, CString};
 use std::{error::Error, panic, ptr, slice};
@@ -14,6 +15,21 @@ unsafe fn borrow<'a>(input: *const u8, len: usize) -> Option<&'a [u8]> {
         return Some(&[]);
     }
     (!input.is_null() && len <= isize::MAX as usize).then(|| unsafe { slice::from_raw_parts(input, len) })
+}
+
+/// Write NUL-terminated text, cut to fit at a character boundary.
+unsafe fn copy_text(text: &str, output: *mut u8, capacity: usize) {
+    if capacity == 0 {
+        return;
+    }
+    let mut count = text.len().min(capacity - 1);
+    while !text.is_char_boundary(count) {
+        count -= 1;
+    }
+    unsafe {
+        ptr::copy_nonoverlapping(text.as_ptr(), output, count);
+        output.add(count).write(0);
+    }
 }
 
 /// Run one operation: 0 for success, 1 if it refuses the data, 2 on a panic.
@@ -38,16 +54,7 @@ unsafe fn finish(
         Ok(Err(message)) => (1, message),
         Err(_) => (2, "Internal Rust library error".to_owned()),
     };
-    if error_capacity != 0 {
-        let mut count = message.len().min(error_capacity - 1);
-        while !message.is_char_boundary(count) {
-            count -= 1;
-        }
-        unsafe {
-            ptr::copy_nonoverlapping(message.as_ptr(), error, count);
-            error.add(count).write(0);
-        }
-    }
+    unsafe { copy_text(&message, error, error_capacity) };
     status
 }
 
@@ -191,6 +198,103 @@ pub unsafe extern "C" fn squiz_rust_create_report_v1(
     unsafe { finish(operation, output, error, error_capacity) }
 }
 
+/// Where `squiz_rust_read_cm_v1` puts what it read.
+#[derive(Clone, Copy)]
+struct ReadOutput {
+    image: *mut u8,
+    image_capacity: usize,
+    image_length: *mut usize,
+    scanner: *mut c_char,
+    scanner_capacity: usize,
+}
+
+impl ReadOutput {
+    unsafe fn store(
+        self,
+        read: impl FnOnce() -> Result<CmReading, ScsiError>,
+        error: *mut u8,
+        error_capacity: usize,
+    ) -> i32 {
+        if self.image_length.is_null() {
+            return 2;
+        }
+        unsafe { self.image_length.write(0) };
+        if self.image.is_null()
+            || self.image_capacity < MAX_CM_SIZE
+            || bad_buffer(self.scanner.cast(), self.scanner_capacity)
+            || bad_buffer(error, error_capacity)
+        {
+            return 2;
+        }
+        let operation = panic::AssertUnwindSafe(|| {
+            let reading = read()?;
+            unsafe {
+                ptr::copy_nonoverlapping(reading.image.as_ptr(), self.image, reading.image.len());
+                self.image_length.write(reading.image.len());
+                copy_text(&reading.scanner, self.scanner.cast(), self.scanner_capacity);
+            }
+            Ok(None)
+        });
+        unsafe { finish(operation, ptr::null_mut(), error, error_capacity) }
+    }
+}
+
+/// Read raw CM through an open tape drive.
+///
+/// # Safety
+/// `drive` must be an open file descriptor, or an open `HANDLE` on Windows,
+/// and stay open for the call. The output pointers must be writable for the
+/// given capacities and must not overlap.
+#[cfg(any(target_os = "linux", windows))]
+#[no_mangle]
+pub unsafe extern "C" fn squiz_rust_read_cm_v1(
+    drive: isize,
+    image: *mut u8,
+    image_capacity: usize,
+    image_length: *mut usize,
+    scanner: *mut c_char,
+    scanner_capacity: usize,
+    error: *mut u8,
+    error_capacity: usize,
+) -> i32 {
+    #[cfg(windows)]
+    let drive = match drive {
+        0 | -1 => return 2,
+        handle => unsafe { std::os::windows::io::BorrowedHandle::borrow_raw(handle as _) },
+    };
+    #[cfg(not(windows))]
+    let drive = match i32::try_from(drive) {
+        Ok(fd) if fd >= 0 => unsafe { std::os::fd::BorrowedFd::borrow_raw(fd) },
+        _ => return 2,
+    };
+    let output = ReadOutput { image, image_capacity, image_length, scanner, scanner_capacity };
+    unsafe { output.store(|| crate::read_cm(drive), error, error_capacity) }
+}
+
+/// Open a tape drive and read raw CM through it.
+///
+/// # Safety
+/// As for [`squiz_rust_read_cm_v1`]. `path` must be NUL-terminated.
+#[cfg(any(target_os = "linux", windows))]
+#[no_mangle]
+pub unsafe extern "C" fn squiz_rust_read_cm_from_path_v1(
+    path: *const c_char,
+    image: *mut u8,
+    image_capacity: usize,
+    image_length: *mut usize,
+    scanner: *mut c_char,
+    scanner_capacity: usize,
+    error: *mut u8,
+    error_capacity: usize,
+) -> i32 {
+    if path.is_null() {
+        return 2;
+    }
+    let Ok(path) = unsafe { CStr::from_ptr(path) }.to_str() else { return 2 };
+    let output = ReadOutput { image, image_capacity, image_length, scanner, scanner_capacity };
+    unsafe { output.store(|| crate::read_cm_from_path(path), error, error_capacity) }
+}
+
 /// Release text that this library returned. Null is allowed.
 ///
 /// # Safety
@@ -263,5 +367,27 @@ mod tests {
         assert_eq!(report["metadata"]["leaderloaded"], true);
         options.leader_loaded = 99;
         assert_eq!(create(&options), (1, ptr::null_mut()));
+    }
+    #[test]
+    fn stores_a_reading() {
+        let mut image = vec![0; MAX_CM_SIZE];
+        let (mut length, mut scanner, mut error) = (9, [1; 8], [1u8; 64]);
+        let output = ReadOutput {
+            image: image.as_mut_ptr(),
+            image_capacity: image.len(),
+            image_length: &mut length,
+            scanner: scanner.as_mut_ptr(),
+            scanner_capacity: scanner.len(),
+        };
+        let reading = CmReading { image: vec![7; 4096], scanner: "IBM ULT3580".into() };
+        assert_eq!(unsafe { output.store(|| Ok(reading), error.as_mut_ptr(), error.len()) }, 0);
+        assert_eq!(length, 4096);
+        assert_eq!(image[..4097], [vec![7; 4096], vec![0]].concat());
+        assert_eq!(unsafe { CStr::from_ptr(scanner.as_ptr()) }, c"IBM ULT");
+        let refused = || Err(ScsiError::Response("Synthetic"));
+        assert_eq!(unsafe { output.store(refused, error.as_mut_ptr(), error.len()) }, 1);
+        assert_eq!((length, CStr::from_bytes_until_nul(&error).unwrap()), (0, c"Synthetic"));
+        let small = ReadOutput { image_capacity: 4096, ..output };
+        assert_eq!(unsafe { small.store(refused, ptr::null_mut(), 0) }, 2);
     }
 }

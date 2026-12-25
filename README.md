@@ -1,11 +1,12 @@
 # libsquiz
 
-libsquiz converts the raw memory of an LTO cartridge chip (cartridge memory, or CM) to Squiz JSON, and checks that a JSON report is valid. It is written in Rust and can also be called from C and C++.
+libsquiz converts the raw memory of an LTO cartridge chip (cartridge memory, or CM) to Squiz JSON, and checks that a JSON report is valid. It can also read the chip through a SCSI tape drive. It is written in Rust and can also be called from C and C++.
 
-It is a port of the C++ `squiz::CmDecoder` class in [LTO Squiz](https://github.com/gazillabyte/lto-squiz/tree/main/libsquiz), and gives the same JSON for the same image. The library only works on bytes that you give it. It does not read devices, files or the network.
+It is a port of the C++ `squiz::CmDecoder` class in [LTO Squiz](https://github.com/gazillabyte/lto-squiz/tree/main/libsquiz), and gives the same JSON for the same image.
 
 | Task | Rust | C |
 | --- | --- | --- |
+| Read the chip through a tape drive | `read_cm`, `read_cm_from_path` | `squiz_rust_read_cm_v1`, `squiz_rust_read_cm_from_path_v1` |
 | Convert CM to JSON | `cm_to_json`, `decode` | `squiz_rust_cm_to_json_v1` |
 | Create a complete `.squiz` report | `create_report` | `squiz_rust_create_report_v1` |
 | Validate a report | `parse_report` | `squiz_rust_validate_report_v1` |
@@ -115,7 +116,35 @@ The names and behaviour of the two functions that LTO Squiz already calls, `squi
 cargo run --release -- cartridge.cm   # or - for standard input
 ```
 
-`squiz-json` prints the fields recorded on the chip, and exits with status 1 if it refuses the image.
+`squiz-json` prints the fields recorded on the chip, and exits with status 1 if it fails.
+
+## Read the chip through a tape drive
+
+This works on Linux and Windows. The cartridge must already be loaded in the drive.
+
+```rust
+use squiz_rust::{create_report, read_cm_from_path, ReadStatus, ReportMetadata, Transport};
+
+let reading = read_cm_from_path("/dev/sg0")?;
+let mut metadata = ReportMetadata::new(reading.scanner, "1.0"); // Such as "IBM ULT3580-HH5".
+metadata.transport = Transport::Scsi;
+metadata.read_status = ReadStatus::Complete;
+let report = create_report(&reading.image, &metadata, None)?;
+```
+
+If your program already has the drive open, pass the open device to `read_cm` instead. The tape device can be open only once, so opening it again would fail. In Rust it takes anything that is `AsFd` (Linux) or `AsHandle` (Windows). In C and C++, `squiz_rust_read_cm_v1` takes the file descriptor or `HANDLE`, and `examples/convert.cpp` shows the version that takes a path.
+
+To try a drive from the command line:
+
+```sh
+cargo run --release -- --drive /dev/sg0
+```
+
+- **Drives:** only IBM ULT3580 drives are supported, as in LTO Squiz. Other drives are refused before anything is read, because they have no known way to return raw memory. The ordinary SCSI attributes that they offer do not include the chip ID.
+- **Safety:** only the `INQUIRY` and `READ BUFFER` commands are sent. They do not move the tape or change anything. Loading, reservations and library robots stay with your program.
+- **Linux devices:** use `/dev/sgN` or `/dev/nstN`. `/dev/stN` is refused, because closing it rewinds the tape. A tape device needs root or `CAP_SYS_RAWIO`.
+- **Windows devices:** use a path such as `\\.\Tape0`, usually from an elevated program.
+- **Testing:** the automated tests use simulated drives.
 
 ## What it accepts
 
