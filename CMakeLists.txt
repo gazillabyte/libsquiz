@@ -39,7 +39,7 @@ target_include_directories(squiz_rust INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/inc
 target_link_libraries(squiz_rust INTERFACE "${library}")
 # System libraries that Rust's standard library needs.
 if(WIN32)
-  target_link_libraries(squiz_rust INTERFACE kernel32 ntdll userenv ws2_32 dbghelp)
+  target_link_libraries(squiz_rust INTERFACE kernel32 ntdll userenv ws2_32 dbghelp synchronization)
 else()
   find_package(Threads REQUIRED)
   target_link_libraries(squiz_rust INTERFACE Threads::Threads ${CMAKE_DL_LIBS} m)

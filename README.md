@@ -86,7 +86,7 @@ c++ -std=c++17 -Iinclude examples/convert.cpp target/release/libsquiz_rust.a -lp
 ./convert cartridge.cm
 ```
 
-With MSVC, the static library is `target\release\squiz_rust.lib`. Set `RUSTFLAGS=-Ctarget-feature=+crt-static` before `cargo build` if your program uses `/MT`, and link `kernel32.lib ntdll.lib userenv.lib ws2_32.lib dbghelp.lib`.
+With MSVC, the static library is `target\release\squiz_rust.lib`. Set `RUSTFLAGS=-Ctarget-feature=+crt-static` before `cargo build` if your program uses `/MT`, and link `kernel32.lib ntdll.lib userenv.lib ws2_32.lib dbghelp.lib synchronization.lib`.
 
 The same build also produces a shared library: `libsquiz_rust.so`, or `squiz_rust.dll` with its import library `squiz_rust.dll.lib`.
 
