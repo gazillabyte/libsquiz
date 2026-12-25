@@ -1,0 +1,13 @@
+{
+  "tape": {
+    "manufacturer": "0x-",
+    "serial": "~z\\ 0-Cxy\"",
+    "ltogeneration": 2,
+    "cm": {
+      "chipid": "3CB73D51",
+      "type": 3,
+      "bytecount": 16320,
+      "nominalcapacitybytes": 16384
+    }
+  }
+}

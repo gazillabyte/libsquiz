@@ -1,0 +1,13 @@
+{
+  "tape": {
+    "manufacturer": "1\\",
+    "serial": "/\"AAC\\z_",
+    "ltogeneration": 1,
+    "cm": {
+      "chipid": "3FED9C27",
+      "type": 3,
+      "bytecount": 16320,
+      "nominalcapacitybytes": 16384
+    }
+  }
+}

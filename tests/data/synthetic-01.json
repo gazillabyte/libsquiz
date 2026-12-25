@@ -1,0 +1,135 @@
+{
+  "tape": {
+    "manufacturer": "/",
+    "serial": "~/xC\"z--\"",
+    "ltogeneration": 10,
+    "usagecount": "0",
+    "cm": {
+      "chipid": "BEB618D7",
+      "type": 3,
+      "bytecount": 32736,
+      "nominalcapacitybytes": 32768,
+      "usagecountsource": "MAM 0x0003 load count",
+      "availablebytes": "828112480100356807"
+    },
+    "capacity": {
+      "remainingbytes": "0",
+      "partition": 0
+    },
+    "activity": {
+      "lifetimewrittenbytes": "0"
+    },
+    "initializationcount": 45334,
+    "lengthmetres": 4294967295,
+    "widthtenthmillimetres": 1543,
+    "mediumtypecode": 5,
+    "app": {
+      "ltfs": {
+        "eligible": true,
+        "isltfs": true,
+        "evidence": "MAM application-name marker (not a tape-index verification)",
+        "applicationvendor": "-",
+        "applicationname": "LTFS",
+        "applicationversion": "A",
+        "applicationformatversion": "- 9 C\"y90",
+        "volumechangereference": {
+          "value": "0",
+          "reliable": false
+        },
+        "volumecoherencyinformation": {
+          "indexgeneration": "18446744073709551615",
+          "indexblock": "0",
+          "changereferencematches": true,
+          "acsiversion": 1
+        },
+        "volumeuuid": "83937119-f770-49bb-0a63-79ba3ef66094",
+        "mediapooluuid": "139f29a8-50eb-62c4-e7ca-8294ed4a017d",
+        "volumelockstate": {
+          "code": 3,
+          "meaning": "permanently_locked_by_user"
+        }
+      },
+      "squiz": {
+        "version": 1,
+        "updatecounter": 4127218726,
+        "owneruuid": "b0515e32-48aa-955e-7a01-28a5bf111beb",
+        "dispatchtimestamp": 9005074269157393411,
+        "barcode": "BAR273",
+        "lastscanuuid": "97aafd2c-7426-0768-117a-6babc100c7f1",
+        "lastscantimestamp": 2504777095433680498
+      }
+    }
+  },
+  "drive": {
+    "initializingmanufacturer": "x-\\"
+  },
+  "media": {
+    "servowritermanufacturer": "\\yzyCAyy\\1y~x x/B00y9_xA0/\" C_CxB~~19 \"\" x1z~C_"
+  },
+  "usage": [
+    {
+      "pageversion": 2,
+      "drive": {
+        "manufacturer": "9x1-0",
+        "id": " - ~ AxB"
+      },
+      "stats": {
+        "suspendedwritesatappend": 154,
+        "threadcount": 16,
+        "datasetswritten": "9974095175162318049",
+        "datasetsread": "5210348372891196751",
+        "writeretries": 552032166,
+        "readretries": 110638269,
+        "unrecoveredwriteerrors": 28307,
+        "unrecoveredreaderrors": 19193,
+        "suspendedwrites": 2939,
+        "fatalsuspendedwrites": 56646
+      }
+    },
+    {
+      "pageversion": 1,
+      "drive": {
+        "manufacturer": "-_9",
+        "id": "-\\\" zy"
+      },
+      "stats": {
+        "suspendedwritesatappend": 62425,
+        "threadcount": 9,
+        "datasetswritten": "13717888635071760351",
+        "datasetsread": "8196794351757373324",
+        "writeretries": 3622374138,
+        "readretries": 2397098200,
+        "unrecoveredwriteerrors": 59760,
+        "unrecoveredreaderrors": 18158,
+        "suspendedwrites": 23316,
+        "fatalsuspendedwrites": 28176
+      }
+    },
+    {
+      "pageversion": 1,
+      "drive": {
+        "manufacturer": "00x",
+        "id": "z~C0 Ay\"z\"zy"
+      },
+      "stats": {
+        "suspendedwritesatappend": 0,
+        "threadcount": 5,
+        "datasetswritten": "10776038237815441668",
+        "datasetsread": "14017674614240263607",
+        "writeretries": 1790224924,
+        "readretries": 2920770478,
+        "unrecoveredwriteerrors": 52543,
+        "unrecoveredreaderrors": 42667,
+        "suspendedwrites": 59971,
+        "fatalsuspendedwrites": 7716
+      }
+    }
+  ],
+  "health": {
+    "tapealertclear": false,
+    "tapealertflags": [
+      "read_warning"
+    ],
+    "tapealertsource": "MAM previous-load flags"
+  }
+}

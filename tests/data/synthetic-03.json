@@ -1,0 +1,71 @@
+{
+  "tape": {
+    "manufacturer": "A/\\",
+    "serial": "~ B9",
+    "ltogeneration": 8,
+    "manufacturedate": "20240229",
+    "usagecount": "18",
+    "cm": {
+      "chipid": "98167C4F",
+      "type": 2,
+      "bytecount": 8160,
+      "nominalcapacitybytes": 8192,
+      "usagecountsource": "CM cartridge-status thread count"
+    },
+    "activity": {
+      "lastmountwrittenbytes": "199229440"
+    },
+    "initializationcount": 65535,
+    "widthtenthmillimetres": 1666774273,
+    "app": {
+      "ltfs": {
+        "eligible": true,
+        "isltfs": true,
+        "evidence": "MAM application-name marker (not a tape-index verification)",
+        "applicationname": "LTFS 2.4",
+        "applicationversion": "zC-/~0",
+        "applicationformatversion": "/-0C\"xy0",
+        "volumecoherencyinformation": {
+          "indexgeneration": "18446744073709551615",
+          "indexblock": "0"
+        },
+        "mediapooluuid": "6e1b1662-eee9-6f2e-a05c-cae1e12cf7c6",
+        "volumelockstate": {
+          "code": 5,
+          "meaning": "permanent_write_error_index_partition"
+        },
+        "owninghost": "쎩寃뱝"
+      },
+      "squiz": {
+        "version": 1,
+        "updatecounter": 0,
+        "owneruuid": "1346675c-6f9e-0585-8bef-04ee65865536",
+        "reselleruuid": "23dce60e-758f-f5e5-3e2b-15e7db6354b0",
+        "orderuuid": "5d59dfde-a21f-41f4-d8a5-ac5ef0ee276a",
+        "barcode": "BAR503",
+        "lastscanuuid": "4997e426-b932-8b2f-7e74-dd3170a459fa"
+      }
+    }
+  },
+  "barcode": {
+    "value": "C-_1\"A1x/CB\\\\A~yzx/~",
+    "source": "MAM 0x0806"
+  },
+  "health": {
+    "tapealertclear": false,
+    "tapealertsource": "MAM previous-load flags",
+    "unloadstatuscode": 2,
+    "tapealertflags": [
+      "read_warning"
+    ]
+  },
+  "usage": [
+    {
+      "mountsago": 0,
+      "drive": {
+        "manufacturer": "-yxxC~",
+        "id": "zA/1-"
+      }
+    }
+  ]
+}

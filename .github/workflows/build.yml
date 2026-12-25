@@ -1,0 +1,33 @@
+# Copyright (c) 2026 GazillaByte. SPDX-License-Identifier: MIT
+name: Build and test
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Lint
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --locked
+      - name: Call it from C
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --release --locked
+          cc -Wall -Wextra -Werror -Iinclude examples/convert.c -Ltarget/release -lsquiz_rust -o target/convert
+          LD_LIBRARY_PATH=target/release target/convert tests/data/synthetic-01.cm

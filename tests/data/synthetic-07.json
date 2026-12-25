@@ -1,0 +1,11 @@
+{
+  "tape": {
+    "ltogeneration": 4,
+    "cm": {
+      "chipid": "30FC4E0F",
+      "type": 2,
+      "bytecount": 8160,
+      "nominalcapacitybytes": 8192
+    }
+  }
+}

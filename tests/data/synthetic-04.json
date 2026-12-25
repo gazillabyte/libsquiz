@@ -1,0 +1,73 @@
+{
+  "tape": {
+    "manufacturer": "A-",
+    "serial": "\"",
+    "ltogeneration": 5,
+    "cm": {
+      "chipid": "60D533C4",
+      "type": 3,
+      "bytecount": 16320,
+      "nominalcapacitybytes": 16384
+    },
+    "capacity": {
+      "maximumbytes": "0",
+      "remainingbytes": "3380609024",
+      "measurementsconsistent": false,
+      "partition": 0
+    },
+    "activity": {
+      "lifetimewrittenbytes": "0",
+      "lastmountreadbytes": "0"
+    },
+    "widthtenthmillimetres": 4767,
+    "mediumtype": "cleaning",
+    "maximumcleaningcycles": 0,
+    "app": {
+      "ltfs": {
+        "eligible": true,
+        "isltfs": true,
+        "evidence": "MAM application-name marker (not a tape-index verification)",
+        "applicationname": "LTFS",
+        "volumecoherencyinformation": {
+          "indexgeneration": "613",
+          "indexblock": "0",
+          "recordedchangereference": "7113003351801336530"
+        },
+        "mediapooluuid": "50781317-fc18-59bb-9d05-5be12aad44cb",
+        "volumelockstate": {
+          "code": 7,
+          "meaning": "unknown"
+        }
+      }
+    }
+  },
+  "barcode": {
+    "value": "91_B-/\\_\\x/z~19/ ~_0\\",
+    "source": "MAM 0x0806"
+  },
+  "usage": [
+    {
+      "pageversion": 1,
+      "drive": {
+        "manufacturer": "~x_\\C-",
+        "id": "-9C xA0"
+      },
+      "stats": {
+        "suspendedwritesatappend": 65535,
+        "threadcount": 9,
+        "datasetswritten": "12893543920537266967",
+        "datasetsread": "2765796133141206508",
+        "writeretries": 1157313976,
+        "readretries": 3540116989,
+        "unrecoveredwriteerrors": 20233,
+        "unrecoveredreaderrors": 2700,
+        "suspendedwrites": 19667,
+        "fatalsuspendedwrites": 21588
+      }
+    }
+  ],
+  "health": {
+    "tapealertclear": true,
+    "tapealertsource": "MAM previous-load flags"
+  }
+}

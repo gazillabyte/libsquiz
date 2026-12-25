@@ -1,0 +1,44 @@
+{
+  "tape": {
+    "ltogeneration": 6,
+    "usagecount": "77",
+    "cm": {
+      "chipid": "5E11C231",
+      "type": 1,
+      "bytecount": 4096,
+      "nominalcapacitybytes": 4096,
+      "usagecountsource": "CM cartridge-status thread count"
+    }
+  },
+  "drive": {
+    "initializingmanufacturer": "x~0x",
+    "initializingid": "z_BB0yyA"
+  },
+  "usage": [
+    {
+      "pageversion": 0,
+      "drive": {
+        "manufacturer": "~ z01 _",
+        "id": "9B1"
+      },
+      "stats": {
+        "suspendedwritesatappend": 65535,
+        "threadcount": 77,
+        "datasetswritten": "3876018338935377710",
+        "datasetsread": "11627030725115558359",
+        "writeretries": 1164943966,
+        "readretries": 1379108798,
+        "unrecoveredwriteerrors": 8694,
+        "unrecoveredreaderrors": 12616,
+        "suspendedwrites": 30365,
+        "fatalsuspendedwrites": 24758
+      }
+    }
+  ],
+  "health": {
+    "tapealertclear": true,
+    "tapealertsource": "CM cartridge-status flags",
+    "unloadstatuscode": 1,
+    "unloadstatus": "abnormal"
+  }
+}

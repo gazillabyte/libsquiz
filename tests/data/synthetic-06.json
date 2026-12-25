@@ -1,0 +1,64 @@
+{
+  "tape": {
+    "manufacturer": "1C_zy_z",
+    "serial": "\\_9-_",
+    "ltogeneration": 9,
+    "usagecount": "10337558121006080266",
+    "cm": {
+      "chipid": "6C69C71D",
+      "type": 3,
+      "bytecount": 32640,
+      "nominalcapacitybytes": 32768,
+      "usagecountsource": "MAM 0x0003 load count"
+    },
+    "capacity": {
+      "maximumbytes": "3521118208",
+      "partition": 0
+    },
+    "initializationcount": 65535,
+    "lengthmetres": 586,
+    "mediumtype": "worm",
+    "app": {
+      "ltfs": {
+        "eligible": true,
+        "isltfs": true,
+        "evidence": "MAM application-name marker (not a tape-index verification)",
+        "applicationname": "LTFS",
+        "volumecoherencyinformation": {
+          "indexgeneration": "4978",
+          "indexblock": "4398",
+          "recordedchangereference": "4292209637",
+          "volumeuuidmatches": false,
+          "recordedvolumeuuid": "7ba940b1-b765-bce5-8e6a-b0c2d497ab41",
+          "acsiversion": 0
+        },
+        "volumeuuid": "374099BE-2F98-40C2-4F0E-B5D00E5FF478",
+        "mediapooluuid": "d5ee9b41-ff98-9ca3-e79d-c38879b1ed45",
+        "volumelockstate": {
+          "code": 8,
+          "meaning": "unknown"
+        },
+        "mediapoolname": "Pool",
+        "mediapooladditionalinfo": "info"
+      },
+      "squiz": {
+        "version": 1,
+        "updatecounter": 3541,
+        "orderuuid": "8d8c7580-e6e0-fbf2-d189-4ade1015df5f",
+        "dispatchtimestamp": 12040862940602384695,
+        "barcode": "BAR208"
+      }
+    }
+  },
+  "barcode": {
+    "value": " _zB~zAxAC//_- /z0\\\\/A-",
+    "source": "MAM 0x0806"
+  },
+  "health": {
+    "tapealertclear": false,
+    "tapealertflags": [
+      "read_warning"
+    ],
+    "tapealertsource": "MAM previous-load flags"
+  }
+}

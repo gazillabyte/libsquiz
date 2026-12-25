@@ -1,0 +1,90 @@
+{
+  "tape": {
+    "ltogeneration": 9,
+    "cm": {
+      "chipid": "A3AD7A7C",
+      "type": 3,
+      "bytecount": 32640,
+      "nominalcapacitybytes": 32768
+    },
+    "capacity": {
+      "maximumbytes": "0",
+      "remainingbytes": "0",
+      "usedbytes": "0",
+      "partition": 0
+    },
+    "activity": {
+      "lifetimereadbytes": "0",
+      "lastmountreadbytes": "2989490176"
+    },
+    "lengthmetres": 4976,
+    "mediumtype": "worm",
+    "app": {
+      "squiz": {
+        "version": 1,
+        "updatecounter": 4294967295,
+        "owneruuid": "3ab6a067-5583-19d9-5846-ac873674a3eb",
+        "reselleruuid": "cb7e92ae-3a2d-d635-df7d-449cc044cab9",
+        "dispatchtimestamp": 162876829409216385,
+        "barcode": "BAR600",
+        "lastscanuuid": "8071431e-08e6-051a-758c-98d8e6f8fe2d"
+      },
+      "applicationname": "yx9B_\"x\"",
+      "applicationformatversion": "\"~\"",
+      "usermediumtextlabel": "孝",
+      "mamwrittendatetime": "2020-12-31T24:00",
+      "mediapoolname": "Pool",
+      "unknown": [
+        {
+          "attributeid": "0x0807",
+          "format": 2,
+          "readonly": false,
+          "bytecount": 80,
+          "rawhex": "d800dc0020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020"
+        }
+      ]
+    }
+  },
+  "barcode": {
+    "source": "MAM 0x0806"
+  },
+  "usage": [
+    {
+      "pageversion": 1,
+      "drive": {
+        "manufacturer": "zy\"",
+        "id": "yyy-CC-z"
+      },
+      "stats": {
+        "suspendedwritesatappend": 12163,
+        "threadcount": 93,
+        "datasetswritten": "488391168491764753",
+        "datasetsread": "776545634562421774",
+        "writeretries": 1063538032,
+        "readretries": 2272457422,
+        "unrecoveredwriteerrors": 8405,
+        "unrecoveredreaderrors": 29009,
+        "suspendedwrites": 9084,
+        "fatalsuspendedwrites": 39234
+      }
+    },
+    {
+      "pageversion": 0,
+      "drive": {
+        "id": "1"
+      },
+      "stats": {
+        "suspendedwritesatappend": 644,
+        "threadcount": 5,
+        "datasetswritten": "8728940375633038310",
+        "datasetsread": "7718471147413511720",
+        "writeretries": 1525941977,
+        "readretries": 4121185139,
+        "unrecoveredwriteerrors": 47737,
+        "unrecoveredreaderrors": 41918,
+        "suspendedwrites": 3046,
+        "fatalsuspendedwrites": 29535
+      }
+    }
+  ]
+}

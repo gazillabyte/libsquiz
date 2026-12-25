@@ -1,0 +1,12 @@
+{
+  "tape": {
+    "serial": "1",
+    "ltogeneration": 7,
+    "cm": {
+      "chipid": "510EBA6D",
+      "type": 3,
+      "bytecount": 16320,
+      "nominalcapacitybytes": 16384
+    }
+  }
+}

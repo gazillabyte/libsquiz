@@ -1,0 +1,21 @@
+[package]
+name = "libsquiz"
+version = "1.1.0"
+edition = "2021"
+license = "MIT"
+description = "Convert raw LTO cartridge memory to Squiz JSON reports"
+repository = "https://github.com/gazillabyte/libsquiz"
+readme = "README.md"
+
+[lib]
+name = "squiz_rust"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "squiz-json"
+path = "src/main.rs"
+
+[dependencies]
+# Reports have a defined field order.
+serde_json = { version = "1", features = ["preserve_order"] }
+uuid = { version = "1", features = ["v4"] }

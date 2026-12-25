@@ -1,0 +1,13 @@
+{
+  "tape": {
+    "manufacturer": "z9",
+    "ltogeneration": 3,
+    "manufacturedate": "20201231",
+    "cm": {
+      "chipid": "7FB83449",
+      "type": 2,
+      "bytecount": 8160,
+      "nominalcapacitybytes": 8192
+    }
+  }
+}
