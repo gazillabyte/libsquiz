@@ -25,9 +25,14 @@ jobs:
         run: cargo clippy --locked --all-targets
       - name: Test
         run: cargo test --locked
-      - name: Call it from C
-        if: runner.os == 'Linux'
+      - name: Link the static library into a C++ program
         run: |
-          cargo build --release --locked
-          cc -Wall -Wextra -Werror -Iinclude examples/convert.c -Ltarget/release -lsquiz_rust -o target/convert
-          LD_LIBRARY_PATH=target/release target/convert tests/data/synthetic-01.cm
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+          ctest --test-dir build -C Release --output-on-failure
+      - name: Link it with the static C runtime
+        if: runner.os == 'Windows'
+        run: |
+          cmake -S . -B build/mt -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+          cmake --build build/mt --config Release
+          ctest --test-dir build/mt -C Release --output-on-failure

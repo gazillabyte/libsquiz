@@ -53,15 +53,59 @@ println!("{}", report["tape"]["cm"]["chipid"]);
 
 The features of `serde_json` are shared by a whole build, so using this library makes `serde_json` objects keep their insertion order throughout your program.
 
-## Use it from C or C++
+## Use it from C++ or C
+
+C++ programs can link libsquiz as a static library, so there is no extra file to ship. The build machine needs [Rust](https://rustup.rs) as well as the C++ compiler.
+
+### With CMake
+
+Add this repository to your project, for example as a Git submodule in `libsquiz`, then link `squiz::rust`. CMake runs Cargo for you:
+
+```cmake
+add_subdirectory(libsquiz)
+target_link_libraries(your_program PRIVATE squiz::rust)
+```
+
+CMake 3.24 or later can also download it:
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(libsquiz GIT_REPOSITORY https://github.com/gazillabyte/libsquiz GIT_TAG main)
+FetchContent_MakeAvailable(libsquiz)
+```
+
+Replace `main` with a commit ID to pin the version.
+
+On Windows this supports MSVC x64. Rust follows `CMAKE_MSVC_RUNTIME_LIBRARY`, so set that before adding libsquiz if your program uses the static C runtime (`/MT`). Rust always uses the release runtime, so a Debug program that uses `/MTd` or `/MDd` should link the DLL described below instead.
+
+### Without CMake
 
 ```sh
 cargo build --release
-cc -Iinclude examples/convert.c -Ltarget/release -lsquiz_rust -o convert
-LD_LIBRARY_PATH=target/release ./convert cartridge.cm
+c++ -std=c++17 -Iinclude examples/convert.cpp target/release/libsquiz_rust.a -lpthread -ldl -lm -o convert
+./convert cartridge.cm
 ```
 
-The build produces a shared library (`libsquiz_rust.so` or `squiz_rust.dll`) and a static one. [include/squiz/rust_ffi.h](include/squiz/rust_ffi.h) documents the functions, and [examples/convert.c](examples/convert.c) is a complete program. Release returned text with `squiz_rust_free_string_v1`.
+With MSVC, the static library is `target\release\squiz_rust.lib`. Set `RUSTFLAGS=-Ctarget-feature=+crt-static` before `cargo build` if your program uses `/MT`, and link `kernel32.lib ntdll.lib userenv.lib ws2_32.lib dbghelp.lib`.
+
+The same build also produces a shared library: `libsquiz_rust.so`, or `squiz_rust.dll` with its import library `squiz_rust.dll.lib`.
+
+### Calling it
+
+[include/squiz/rust_ffi.h](include/squiz/rust_ffi.h) is a plain C header that documents the functions. This converts an image to JSON:
+
+```cpp
+#include <squiz/rust_ffi.h>
+
+char* json = nullptr;
+std::uint8_t error[256]{};
+if (squiz_rust_cm_to_json_v1(image.data(), image.size(), &json, error, sizeof(error)) != 0)
+    throw std::runtime_error(reinterpret_cast<const char*>(error));
+std::string text(json);
+squiz_rust_free_string_v1(json); // Rust allocated it, so do not use free or delete.
+```
+
+[examples/convert.cpp](examples/convert.cpp) is a complete program that creates a report.
 
 The names and behaviour of the two functions that LTO Squiz already calls, `squiz_rust_validate_report_v1` and `squiz_rust_raw_image_size_v1`, are unchanged.
 
